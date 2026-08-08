@@ -1,0 +1,17 @@
+﻿@model HotelGuestMonitoringSystem.Models.Entities.Guest
+
+@{
+    ViewData["Title"] = "Confirm Check Out";
+}
+
+<h2>Confirm Check Out</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to check out <strong>@Model.FirstName @Model.LastName</strong> (Room @Model.RoomNumber)?
+</div>
+
+<form asp-controller="Guest" asp-action="CheckOutConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Confirm Check Out</button>
+    <a asp-controller="Guest" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Cancel</a>
+</form>

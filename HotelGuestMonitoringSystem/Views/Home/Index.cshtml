@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Hotel Guest Check-in / Check-out Monitoring</h1>
+    <p class="lead">Manage guest arrivals and departures with ease.</p>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <a asp-controller="Guest" asp-action="Index" class="btn btn-primary btn-lg mt-3">
+            Go to Guest Monitoring
+        </a>
+    }
+    else
+    {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg mt-3">
+            Login to Continue
+        </a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-outline-secondary btn-lg mt-3">
+            Register
+        </a>
+    }
+</div>
